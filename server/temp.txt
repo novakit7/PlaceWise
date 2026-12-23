@@ -1,0 +1,49 @@
+
+server/
+│
+├── .venv/
+│
+├── data/
+│   ├── raw/
+│   │   └── placement.csv
+│   └── processed/
+│
+├── training/
+│   ├── notebooks/
+│   │   └── eda.ipynb
+│   │
+│   ├── src/
+│   │   ├── preprocessing.py
+│   │   ├── train.py
+│   │   └── evaluate.py
+│   │
+│   └── config.yaml
+│
+├── artifacts/
+│   ├── placement_model.pkl
+│   └── metadata.json
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   │
+│   ├── api/
+│   │   └── routes.py
+│   │
+│   ├── services/
+│   │   └── prediction.py
+│   │
+│   ├── schemas/
+│   │   └── prediction.py
+│   │
+│   └── core/
+│       └── config.py
+│
+├── tests/
+│   ├── test_api.py
+│   └── test_prediction.py
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
