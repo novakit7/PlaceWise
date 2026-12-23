@@ -1,16 +1,27 @@
-# React + Vite
+# PlaceWise client
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The frontend is a small React and Vite application styled with Tailwind CSS.
+Axios requests are centralized in `src/services/api.js`; the API base URL is
+read from `VITE_API_BASE_URL`.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the `client` directory:
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy `.env.example` to `.env` to configure the backend URL. The client uses
+these endpoints:
 
-## Expanding the Oxlint configuration
+- `GET /` for the backend home response.
+- `GET /info` for API information.
+- `POST /predict` for a single-student JSON request.
+- `POST /predict/file` for CSV prediction with the multipart field `file`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The backend source currently available in this repository does not document
+the student feature names or prediction response schema. The form therefore
+lets the user provide feature keys instead of assuming model fields, and
+displays prediction responses without interpreting their structure.
