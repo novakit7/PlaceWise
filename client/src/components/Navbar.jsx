@@ -2,7 +2,7 @@ function Navbar() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-3 sm:px-8"
         aria-label="Main navigation"
       >
         <a
@@ -15,12 +15,26 @@ function Navbar() {
           </span>
           <span className="text-lg">PlaceWise</span>
         </a>
-        <a
-          className="text-sm font-medium text-slate-600 hover:text-blue-700"
-          href="#prediction"
-        >
-          Prediction tool
-        </a>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            className="text-xs font-medium text-slate-600 hover:text-blue-700 sm:text-sm"
+            href="#api-info"
+          >
+            API status
+          </a>
+          <a
+            className="text-xs font-medium text-slate-600 hover:text-blue-700 sm:text-sm"
+            href="#single-prediction"
+          >
+            Individual
+          </a>
+          <a
+            className="text-xs font-medium text-slate-600 hover:text-blue-700 sm:text-sm"
+            href="#bulk-prediction"
+          >
+            Bulk CSV
+          </a>
+        </div>
       </nav>
     </header>
   )

@@ -44,6 +44,9 @@ function FileUpload({
     >
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
+          <p className="text-xs font-bold tracking-[0.14em] text-blue-700">
+            BULK
+          </p>
           <h2 id="file-upload-title" className="text-lg font-semibold text-slate-900">
             Bulk prediction
           </h2>
@@ -80,6 +83,22 @@ function FileUpload({
           </span>
         </label>
 
+        <details className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-medium text-slate-700">
+            Required CSV columns
+          </summary>
+          <p className="mt-2 text-xs leading-5 text-slate-600">
+            Include these headers exactly:{' '}
+            <code className="break-words">
+              CGPA, Internships, Projects, Workshops/Certifications,
+              AptitudeTestScore, SoftSkillsRating,
+              ExtracurricularActivities, PlacementTraining, SSC_Marks,
+              HSC_Marks
+            </code>
+            . StudentID and other extra columns are retained in the download.
+          </p>
+        </details>
+
         {(validationError || error) && (
           <p className="mt-4 text-sm text-red-700" role="alert">
             {validationError || error}
@@ -93,7 +112,7 @@ function FileUpload({
 
         <div className="mt-6 flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-slate-500">
-            The selected file is sent to the prediction API.
+            Your original columns are included with each prediction.
           </p>
           <button
             className="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"

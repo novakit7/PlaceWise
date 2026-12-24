@@ -232,13 +232,16 @@ function Home() {
                             Choose a prediction method
                         </h2>
                         <p className="mt-1 text-sm text-slate-500">
-                            Use the feature names and values expected by your
-                            model.
+                            Enter each student's academic and readiness
+                            details.
                         </p>
                     </div>
 
                     <div className="grid items-start gap-5 lg:grid-cols-2">
-                        <div>
+                        <div
+                            id="single-prediction"
+                            className="scroll-mt-6"
+                        >
                             <PredictionForm
                                 isLoading={singleLoading}
                                 error={singleError}
@@ -252,7 +255,10 @@ function Home() {
                             )}
                         </div>
 
-                        <div>
+                        <div
+                            id="bulk-prediction"
+                            className="scroll-mt-6"
+                        >
                             <FileUpload
                                 isLoading={fileLoading}
                                 error={fileError}

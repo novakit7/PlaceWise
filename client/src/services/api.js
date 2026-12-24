@@ -27,6 +27,10 @@ export function predictFile(file) {
 }
 
 export async function getApiErrorMessage(error) {
+  if (!error?.response && error?.request) {
+    return 'Could not reach the backend API. Check that it is running and that VITE_API_BASE_URL is correct.'
+  }
+
   let responseData = error.response?.data
 
   if (responseData instanceof Blob) {
@@ -37,12 +41,26 @@ export async function getApiErrorMessage(error) {
     try {
       responseData = JSON.parse(responseData)
     } catch {
+      if (error.response?.status >= 500) {
+        return `The backend returned a server error (${error.response.status}). Please try again.`
+      }
       return responseData || error.message || 'Request failed.'
     }
   }
 
   const detail = responseData?.detail ?? responseData?.message
   if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        const field = Array.isArray(item.loc)
+          ? item.loc.slice(1).join('.')
+          : ''
+        return field ? `${field}: ${item.msg}` : item.msg
+      })
+      .filter(Boolean)
+      .join('; ')
+  }
   if (detail != null) return JSON.stringify(detail)
 
   return error.message || 'Request failed.'
